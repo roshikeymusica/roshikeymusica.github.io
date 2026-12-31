@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="script.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="script.js?v=3" defer></script>
 </head>
 <body>
   <!-- 배경에 떠오르는 방울 (장식) -->
@@ -44,30 +44,43 @@
           <p>그리고 제 트위터에 가끔 VRChat 사진과 히카룬 영상 올릴 예정이니까 많이 봐주세용!</p>
         </section>
 
-        <a class="button next" href="#links">링크 보러 가기 <span aria-hidden="true">↓</span></a>
+        <div class="foot">
+          <a class="button next" href="#links">링크 보러 가기 <span aria-hidden="true">↓</span></a>
+          <!-- 디스코드 상태: 받아왔을 때만 나타남 -->
+          <p class="discord" hidden><span class="state"></span><small class="game"></small></p>
+        </div>
       </article>
     </div>
 
     <!-- ===== 두 번째 카드: 링크 ===== -->
     <div class="page" id="links">
       <section class="card link-card">
-        <!-- 카드 위에 앉은 감자: 누르면 폴짝 뛰면서 하트가 나옴 -->
+        <!-- 카드 위에 앉은 감자: 누르면 폴짝 뛰면서 하트가 나오고 말을 함 -->
         <div class="potato">
           <button type="button" aria-label="감자 쓰다듬기">
-            <svg viewBox="0 0 100 100" aria-hidden="true">
+            <svg viewBox="-3 9 126 123" aria-hidden="true">
+              <!-- 흰 테두리 -->
               <g stroke="#fff" stroke-width="11" stroke-linejoin="round">
-                <path fill="#a9c77b" d="M60 25C59 17 53 12 45 12c0 9 6 14 15 13ZM60 25c0-8 6-13 14-12 0 8-6 13-14 12Z"/>
-                <path fill="#dcb07a" d="M57 24c17-3 32 7 34 24 2 15-7 22-17 28-9 5-14 14-31 15C24 92 9 82 9 65c0-15 11-20 20-27 9-6 15-12 28-14Z"/>
+                <path fill="#dcb07a" d="M61 28c22-1 36 13 39 35 2 13 5 22 4 34-1 19-17 28-43 28-28 0-44-10-44-29 0-12 4-20 6-33 3-21 16-34 38-35Z"/>
+                <path fill="#d5cde6" d="M42 33C24 27 10 42 5 66c-3 17 0 32 8 33 11 1 14-15 19-29 4-13 14-20 10-37ZM78 33c18-6 32 9 37 33 3 17 0 32-8 33-11 1-14-15-19-29-4-13-14-20-10-37Z"/>
+                <path fill="#a9c77b" d="M60 29C59 21 53 17 46 17c0 8 5 13 14 12ZM60 29c0-8 6-12 13-11 0 7-5 12-13 11Z"/>
               </g>
-              <path fill="#a9c77b" d="M60 25C59 17 53 12 45 12c0 9 6 14 15 13ZM60 25c0-8 6-13 14-12 0 8-6 13-14 12Z"/>
-              <path fill="#dcb07a" d="M57 24c17-3 32 7 34 24 2 15-7 22-17 28-9 5-14 14-31 15C24 92 9 82 9 65c0-15 11-20 20-27 9-6 15-12 28-14Z"/>
-              <g fill="#b98850"><ellipse cx="72" cy="37" rx="3.5" ry="2"/><ellipse cx="80" cy="53" rx="2.5" ry="1.5"/><ellipse cx="24" cy="76" rx="3.5" ry="2"/><ellipse cx="46" cy="36" rx="2.5" ry="1.5"/><ellipse cx="54" cy="80" rx="2.5" ry="1.5"/></g>
-              <g class="eyes" fill="#5e3a40"><circle cx="37" cy="58" r="3.5"/><circle cx="60" cy="53" r="3.5"/></g>
-            <path class="smile" d="M32 60q4-7 9-2M55 55q4-7 9-2" fill="none" stroke="#5e3a40" stroke-width="3" stroke-linecap="round"/>
-              <path d="M44 61q3 4 5.5-1q3.5 3 5-1.5" fill="none" stroke="#5e3a40" stroke-width="2.5" stroke-linecap="round"/>
-              <g fill="#ff9f9b"><ellipse cx="30" cy="66" rx="5" ry="3"/><ellipse cx="68" cy="58" rx="5" ry="3"/></g>
+              <!-- 몸, 귀, 새싹 -->
+              <path fill="#dcb07a" d="M61 28c22-1 36 13 39 35 2 13 5 22 4 34-1 19-17 28-43 28-28 0-44-10-44-29 0-12 4-20 6-33 3-21 16-34 38-35Z"/>
+              <path fill="#d5cde6" d="M42 33C24 27 10 42 5 66c-3 17 0 32 8 33 11 1 14-15 19-29 4-13 14-20 10-37ZM78 33c18-6 32 9 37 33 3 17 0 32-8 33-11 1-14-15-19-29-4-13-14-20-10-37Z"/>
+              <path fill="#a9c77b" d="M60 29C59 21 53 17 46 17c0 8 5 13 14 12ZM60 29c0-8 6-12 13-11 0 7-5 12-13 11Z"/>
+              <path fill="#f3c6da" d="M27 46C16 52 10 68 10 82c0 9 4 11 7 4 4-11 8-25 10-40ZM93 46c11 6 17 22 17 36 0 9-4 11-7 4-4-11-8-25-10-40Z"/>
+              <!-- 리본 -->
+              <g fill="#fff" stroke="#b9afd2" stroke-width="1.6" stroke-linejoin="round" transform="translate(82 37) rotate(24)"><path d="M0 0C-5-9-15-9-15-2s9 9 15 2ZM0 0c5-9 15-9 15-2s-9 9-15 2Z"/><circle r="3.6"/></g>
+              <g fill="#b98850"><ellipse cx="66" cy="50" rx="3.5" ry="2"/><ellipse cx="92" cy="106" rx="3.5" ry="2"/><ellipse cx="30" cy="108" rx="3" ry="1.8"/><ellipse cx="66" cy="117" rx="3" ry="1.7"/></g>
+              <!-- 얼굴 -->
+              <g class="eyes"><g fill="#5e3a40"><ellipse cx="45" cy="79" rx="4.3" ry="5"/><ellipse cx="75" cy="79" rx="4.3" ry="5"/></g><g fill="#fff"><circle cx="46.5" cy="77" r="1.5"/><circle cx="76.5" cy="77" r="1.5"/></g></g>
+              <path class="smile" d="M40 81q5-7 10 0M70 81q5-7 10 0" fill="none" stroke="#5e3a40" stroke-width="3" stroke-linecap="round"/>
+              <path d="M54.5 84q2.7 4.5 5.5 0 2.7 4.5 5.5 0" fill="none" stroke="#5e3a40" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <g fill="#ff9f9b"><ellipse cx="36" cy="88" rx="6" ry="3.6"/><ellipse cx="84" cy="88" rx="6" ry="3.6"/></g>
             </svg>
           </button>
+          <p class="speech" role="status"></p>
         </div>
 
         <h2>링크 모음</h2>

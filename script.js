@@ -115,3 +115,105 @@ potatoBody.addEventListener('click', () => {
     ], { duration: 950, delay: 90 + n * 35, easing: 'ease-out', fill: 'both' }).onfinish = () => heart.remove();
   }
 });
+
+const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+// 감자를 누르면 말도 하고, 10번 누를 때마다 감자가 우수수 떨어져.
+const speech = document.querySelector('.speech');
+let speechTimer;
+let taps = 0;
+
+potatoBody.addEventListener('click', () => {
+  speech.textContent = "I'm a potato!";
+  clearTimeout(speechTimer);
+  speechTimer = setTimeout(() => (speech.textContent = ''), 2000);
+
+  if (++taps % 10 === 0) rainPotatoes();
+});
+
+function rainPotatoes() {
+  const calm = lessMotion.matches;
+  const count = calm ? 10 : innerWidth < 760 ? 28 : 48;
+  const rain = document.createElement('div');
+  rain.className = 'rain';
+  rain.setAttribute('aria-hidden', 'true');
+
+  const falls = [];
+  for (let n = 0; n < count; n++) {
+    const one = potatoBody.querySelector('svg').cloneNode(true);
+    const size = 38 + Math.random() * 44;
+    one.style.width = `${size}px`;
+    one.style.left = `calc(${((n * 0.618) % 1) * 100}% - ${size / 2}px)`;
+    rain.append(one);
+
+    if (calm) {
+      // "움직임 줄이기"를 켠 경우: 떨어지지 않고 화면 아래에 가만히 나타났다가 사라져.
+      one.style.bottom = `${Math.random() * 40}px`;
+      continue;
+    }
+    one.style.top = `${-size - 10}px`;
+    const turn = Math.random() * 360 - 180;
+    falls.push(one.animate([
+      { translate: '0 0', rotate: `${turn}deg` },
+      { translate: `${Math.random() * 80 - 40}px ${innerHeight + size + 30}px`, rotate: `${turn + Math.random() * 540 - 270}deg` },
+    ], { duration: 1500 + Math.random() * 1100, delay: Math.random() * 1700, easing: 'cubic-bezier(.45, .1, .8, .7)', fill: 'both' }));
+  }
+  document.body.append(rain);
+
+  if (calm) {
+    falls.push(rain.animate([{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 1, offset: 0.85 }, { opacity: 0 }], 3000));
+  }
+  Promise.allSettled(falls.map((fall) => fall.finished)).then(() => rain.remove());
+}
+
+// 버튼에 마우스를 올리거나 눌렀다 떼면 젤리처럼 출렁여.
+function wobble(button, power) {
+  if (lessMotion.matches) return;
+  const sway = [1, -0.75, 0.5, -0.3, 0.15, 0];
+  button.jelly = button.animate(
+    [...(power < 0.15 ? [0] : []), ...sway].map((s) => ({ scale: `${1 + s * power * 0.5} ${1 - s * power}` })),
+    { duration: 800, easing: 'ease-in-out' },
+  );
+}
+document.addEventListener('pointerover', ({ target, relatedTarget, pointerType }) => {
+  const button = target.closest('.button');
+  if (!button || pointerType !== 'mouse' || button.contains(relatedTarget)) return;
+  if (button.jelly?.playState !== 'running') wobble(button, 0.12);
+});
+document.addEventListener('pointerdown', ({ target }) => {
+  target.closest('.button')?.jelly?.cancel();   // 누르는 동안은 납작하게
+});
+document.addEventListener('pointerup', ({ target }) => {
+  const button = target.closest('.button');
+  if (button) wobble(button, 0.18);
+});
+
+// 디스코드 상태 (Lanyard). 온라인 여부랑 게임 이름만 쓰고, 못 받아오면 칸을 숨겨.
+const discordId = '1055778099431747625';
+const discord = document.querySelector('.discord');
+
+// X.com 같은 웹사이트도 "게임 하는 중"(type 0)으로 올 때가 있어서, 디스코드가 게임으로 등록한 것만 보여줘.
+// 하고 있는데 안 나오는 게임이 있으면 여기에 이름을 똑같이 적으면 돼.
+const myGames = ['VRChat'];
+const isGame = ({ type, name, official_game_id }) => type === 0 && (official_game_id || myGames.includes(name));
+
+async function showDiscord() {
+  try {
+    const reply = await fetch(`https://api.lanyard.rest/v1/users/${discordId}`, { signal: AbortSignal.timeout(8000) });
+    const { success, data } = await reply.json();
+    if (!success || !['online', 'idle', 'dnd', 'offline'].includes(data.discord_status)) throw new Error('no status');
+
+    const online = data.discord_status !== 'offline';
+    // 월드나 인스턴스가 적힌 details, state는 일부러 안 써.
+    const game = online && data.activities.find(isGame)?.name;
+    discord.classList.toggle('online', online);
+    discord.querySelector('.state').textContent = `디스코드 ${online ? '온라인' : '오프라인'}`;
+    discord.querySelector('.game').textContent = game ? `${game} 하는 중` : '';
+    discord.hidden = false;
+  } catch {
+    discord.hidden = true;
+  }
+}
+showDiscord();
+setInterval(() => document.hidden || showDiscord(), 60000);
+document.addEventListener('visibilitychange', () => document.hidden || showDiscord());

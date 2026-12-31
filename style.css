@@ -58,7 +58,7 @@ body {
   gap: 18px 14px;
 }
 .link-card { padding-top: 26px; transform: rotate(1deg); }
-#links { padding-top: 76px; }  /* 감자가 앉을 자리 */
+#links { padding-top: 88px; }  /* 감자가 앉을 자리 */
 
 /* ---------- 폴라로이드 ---------- */
 .polaroid {
@@ -136,7 +136,32 @@ h1 { font-size: 46px; line-height: 1; white-space: nowrap; }
   box-shadow: 0 3px 10px 1px var(--shadow);
 }
 .button small { display: block; font-size: 17px; font-weight: 400; }
-.next { grid-area: next; justify-self: start; }
+.foot { grid-area: next; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; min-width: 0; }
+
+/* ---------- 디스코드 상태 ---------- */
+.discord {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  padding-left: 22px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.discord[hidden] { display: none; }
+.discord::before {           /* 상태 동그라미 */
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #a79fbd;
+  border-radius: 50%;
+}
+.discord.online::before { background: #a9c77b; border-color: #86a858; }
+.game { display: block; overflow: hidden; font-size: 17px; font-weight: 400; white-space: nowrap; text-overflow: ellipsis; }
+.game:empty { display: none; }
 
 /* ---------- 링크 목록: 버튼 색은 네 가지가 차례로 반복 ---------- */
 h2 { margin-bottom: 18px; font-size: 36px; line-height: 1.1; }
@@ -147,7 +172,7 @@ h2 { margin-bottom: 18px; font-size: 36px; line-height: 1.1; }
 .links .button:nth-child(4n + 4) { background: var(--sky); }
 
 /* ---------- 카드 위에 앉은 감자 ---------- */
-.potato { position: absolute; top: -61px; right: 26px; width: 78px; }
+.potato { position: absolute; top: -76px; right: 22px; width: 94px; }
 .potato button {
   display: block;
   width: 100%;
@@ -163,6 +188,51 @@ h2 { margin-bottom: 18px; font-size: 36px; line-height: 1.1; }
 .potato button svg { display: block; overflow: visible; filter: drop-shadow(0 2px 4px var(--shadow)); }
 .smile, .happy .eyes { display: none; }
 .happy .smile { display: inline; }
+.speech {                    /* 말풍선 */
+  position: absolute;
+  top: 12px;
+  right: calc(100% + 12px);
+  padding: 5px 14px 6px;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: #3d2f58;
+  background: #fff;
+  border: 3px solid var(--lilac);
+  border-radius: 18px;
+  transform-origin: 100% 60%;
+  pointer-events: none;
+}
+.speech::before {            /* 말풍선 꼬리 */
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -8px;
+  width: 11px;
+  height: 11px;
+  margin-top: -7px;
+  background: #fff;
+  border: solid var(--lilac);
+  border-width: 3px 3px 0 0;
+  transform: rotate(45deg);
+}
+.speech:empty { visibility: hidden; }
+.speech:not(:empty) { animation: speak .4s cubic-bezier(.3, 1.8, .5, 1); }
+@keyframes speak { from { opacity: 0; scale: .5; } }
+
+/* 가끔 눈 깜빡이기 */
+.eyes { transform-box: fill-box; transform-origin: center; animation: blink 5.5s infinite; }
+@keyframes blink {
+  0%, 60%, 63%, 66%, 100% { scale: 1; }
+  61.5%, 64.5% { scale: 1 .1; }
+}
+
+/* 10번 누르면 우수수 */
+.rain { position: fixed; z-index: 2; inset: 0; overflow: hidden; pointer-events: none; }
+.rain svg { position: absolute; overflow: visible; }
+.rain .eyes { animation: none; }
+
 .heart {
   position: absolute;
   top: 30%;
@@ -204,7 +274,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
   .title { display: flex; align-items: center; gap: 22px; padding: 0; justify-self: start; }
   h1 { font-size: 60px; }
   .intro { font-size: 22px; }
-  .potato { width: 96px; top: -75px; right: 44px; }
+  #links { padding-top: 108px; }
+  .potato { width: 118px; top: -96px; right: 40px; }
 }
 
 /* ---------- 움직임 1: 카드가 톡 튀어나오기 ---------- */
@@ -224,14 +295,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
   50% { translate: 0 -9px; rotate: 2.5deg; }
 }
 
-/* ---------- 움직임 3: 버튼이 말랑하게 눌리기 ---------- */
+/* ---------- 움직임 3: 젤리 버튼 (출렁이는 건 script.js) ---------- */
 .button {
-  transition: scale .45s cubic-bezier(.3, 2.6, .5, 1);
+  transition: scale .15s ease-out;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
-@media (hover: hover) { .button:hover { scale: 1.03; } }
-.button:active { scale: 1.05 .84; transition: scale .09s ease-out; }
+.button:active { scale: 1.07 .82; }
 
 /* ---------- 움직임 4: 배경 방울 ---------- */
 .bubbles { position: fixed; inset: 0; overflow: hidden; }
@@ -300,6 +370,7 @@ main { position: relative; z-index: 1; pointer-events: none; }  /* 카드 바깥
   html { scroll-behavior: auto; }
   *, *::before { animation: none !important; transition: none !important; }
   .waiting { opacity: 1; }
+  .button:active { scale: 1; filter: brightness(.94); }
   .burst { display: none; }
   .bubbles i:nth-child(odd) { bottom: 15%; }
   .bubbles i:nth-child(even) { bottom: 70%; }
