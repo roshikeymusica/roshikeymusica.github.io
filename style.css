@@ -160,7 +160,7 @@ h1 { font-size: 46px; line-height: 1; white-space: nowrap; }
   border-radius: 50%;
 }
 .discord.online::before { background: #a9c77b; border-color: #86a858; }
-.game { display: block; overflow: hidden; font-size: 17px; font-weight: 400; white-space: nowrap; text-overflow: ellipsis; }
+.game { display: block; overflow: hidden; font-size: 17px; font-weight: 400; white-space: pre; text-overflow: ellipsis; }
 .game:empty { display: none; }
 
 /* ---------- 링크 목록: 버튼 색은 네 가지가 차례로 반복 ---------- */

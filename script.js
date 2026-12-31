@@ -188,14 +188,13 @@ document.addEventListener('pointerup', ({ target }) => {
   if (button) wobble(button, 0.18);
 });
 
-// 디스코드 상태 (Lanyard). 온라인 여부랑 게임 이름만 쓰고, 못 받아오면 칸을 숨겨.
+// 디스코드 상태 (Lanyard). 온라인 여부랑 게임(활동) 이름만 쓰고, 못 받아오면 칸을 숨겨.
 const discordId = '1055778099431747625';
 const discord = document.querySelector('.discord');
 
-// X.com 같은 웹사이트도 "게임 하는 중"(type 0)으로 올 때가 있어서, 디스코드가 게임으로 등록한 것만 보여줘.
-// 하고 있는데 안 나오는 게임이 있으면 여기에 이름을 똑같이 적으면 돼.
-const myGames = ['VRChat'];
-const isGame = ({ type, name, official_game_id }) => type === 0 && (official_game_id || myGames.includes(name));
+// 게임(type 0)이랑 앱이 보내는 Rich Presence를 보여줘. 직접 적은 상태 메시지(type 4)는 빼.
+const isPlaying = ({ type, application_id }) => type === 0 || (application_id && type !== 4);
+const verbs = { 2: '듣는 중', 3: '보는 중' };
 
 async function showDiscord() {
   try {
@@ -204,11 +203,12 @@ async function showDiscord() {
     if (!success || !['online', 'idle', 'dnd', 'offline'].includes(data.discord_status)) throw new Error('no status');
 
     const online = data.discord_status !== 'offline';
-    // 월드나 인스턴스가 적힌 details, state는 일부러 안 써.
-    const game = online && data.activities.find(isGame)?.name;
+    // 이름만 써. 월드나 인스턴스가 적힌 details, state는 일부러 안 써.
+    const playing = online ? data.activities.filter(isPlaying) : [];
+    const lines = new Set(playing.map(({ name, type }) => `${name} ${verbs[type] || '하는 중'}`));
     discord.classList.toggle('online', online);
     discord.querySelector('.state').textContent = `디스코드 ${online ? '온라인' : '오프라인'}`;
-    discord.querySelector('.game').textContent = game ? `${game} 하는 중` : '';
+    discord.querySelector('.game').textContent = [...lines].join('\n');
     discord.hidden = false;
   } catch {
     discord.hidden = true;
