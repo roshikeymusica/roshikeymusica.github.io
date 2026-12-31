@@ -51,19 +51,24 @@
     <!-- ===== 두 번째 카드: 링크 ===== -->
     <div class="page" id="links">
       <section class="card link-card">
-        <!-- 카드 위에 앉은 감자 (장식) -->
-        <svg class="potato" viewBox="0 0 100 100" aria-hidden="true">
-          <g stroke="#fff" stroke-width="11" stroke-linejoin="round">
-            <path fill="#a9c77b" d="M60 25C59 17 53 12 45 12c0 9 6 14 15 13ZM60 25c0-8 6-13 14-12 0 8-6 13-14 12Z"/>
-            <path fill="#dcb07a" d="M57 24c17-3 32 7 34 24 2 15-7 22-17 28-9 5-14 14-31 15C24 92 9 82 9 65c0-15 11-20 20-27 9-6 15-12 28-14Z"/>
-          </g>
-          <path fill="#a9c77b" d="M60 25C59 17 53 12 45 12c0 9 6 14 15 13ZM60 25c0-8 6-13 14-12 0 8-6 13-14 12Z"/>
-          <path fill="#dcb07a" d="M57 24c17-3 32 7 34 24 2 15-7 22-17 28-9 5-14 14-31 15C24 92 9 82 9 65c0-15 11-20 20-27 9-6 15-12 28-14Z"/>
-          <g fill="#b98850"><ellipse cx="72" cy="37" rx="3.5" ry="2"/><ellipse cx="80" cy="53" rx="2.5" ry="1.5"/><ellipse cx="24" cy="76" rx="3.5" ry="2"/><ellipse cx="46" cy="36" rx="2.5" ry="1.5"/><ellipse cx="54" cy="80" rx="2.5" ry="1.5"/></g>
-          <g fill="#5e3a40"><circle cx="37" cy="58" r="3.5"/><circle cx="60" cy="53" r="3.5"/></g>
-          <path d="M44 61q3 4 5.5-1q3.5 3 5-1.5" fill="none" stroke="#5e3a40" stroke-width="2.5" stroke-linecap="round"/>
-          <g fill="#ff9f9b"><ellipse cx="30" cy="66" rx="5" ry="3"/><ellipse cx="68" cy="58" rx="5" ry="3"/></g>
-        </svg>
+        <!-- 카드 위에 앉은 감자: 누르면 폴짝 뛰면서 하트가 나옴 -->
+        <div class="potato">
+          <button type="button" aria-label="감자 쓰다듬기">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <g stroke="#fff" stroke-width="11" stroke-linejoin="round">
+                <path fill="#a9c77b" d="M60 25C59 17 53 12 45 12c0 9 6 14 15 13ZM60 25c0-8 6-13 14-12 0 8-6 13-14 12Z"/>
+                <path fill="#dcb07a" d="M57 24c17-3 32 7 34 24 2 15-7 22-17 28-9 5-14 14-31 15C24 92 9 82 9 65c0-15 11-20 20-27 9-6 15-12 28-14Z"/>
+              </g>
+              <path fill="#a9c77b" d="M60 25C59 17 53 12 45 12c0 9 6 14 15 13ZM60 25c0-8 6-13 14-12 0 8-6 13-14 12Z"/>
+              <path fill="#dcb07a" d="M57 24c17-3 32 7 34 24 2 15-7 22-17 28-9 5-14 14-31 15C24 92 9 82 9 65c0-15 11-20 20-27 9-6 15-12 28-14Z"/>
+              <g fill="#b98850"><ellipse cx="72" cy="37" rx="3.5" ry="2"/><ellipse cx="80" cy="53" rx="2.5" ry="1.5"/><ellipse cx="24" cy="76" rx="3.5" ry="2"/><ellipse cx="46" cy="36" rx="2.5" ry="1.5"/><ellipse cx="54" cy="80" rx="2.5" ry="1.5"/></g>
+              <g class="eyes" fill="#5e3a40"><circle cx="37" cy="58" r="3.5"/><circle cx="60" cy="53" r="3.5"/></g>
+            <path class="smile" d="M32 60q4-7 9-2M55 55q4-7 9-2" fill="none" stroke="#5e3a40" stroke-width="3" stroke-linecap="round"/>
+              <path d="M44 61q3 4 5.5-1q3.5 3 5-1.5" fill="none" stroke="#5e3a40" stroke-width="2.5" stroke-linecap="round"/>
+              <g fill="#ff9f9b"><ellipse cx="30" cy="66" rx="5" ry="3"/><ellipse cx="68" cy="58" rx="5" ry="3"/></g>
+            </svg>
+          </button>
+        </div>
 
         <h2>링크 모음</h2>
 

@@ -147,15 +147,34 @@ h2 { margin-bottom: 18px; font-size: 36px; line-height: 1.1; }
 .links .button:nth-child(4n + 4) { background: var(--sky); }
 
 /* ---------- 카드 위에 앉은 감자 ---------- */
-.potato {
-  position: absolute;
-  top: -61px;
-  right: 26px;
-  width: 78px;
-  overflow: visible;
-  filter: drop-shadow(0 2px 4px var(--shadow));
+.potato { position: absolute; top: -61px; right: 26px; width: 78px; }
+.potato button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 40%;
+  cursor: pointer;
+  transform-origin: 50% 90%;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
-a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.potato button svg { display: block; overflow: visible; filter: drop-shadow(0 2px 4px var(--shadow)); }
+.smile, .happy .eyes { display: none; }
+.happy .smile { display: inline; }
+.heart {
+  position: absolute;
+  top: 30%;
+  left: calc(50% - 10px);
+  width: 20px;
+  overflow: visible;
+  pointer-events: none;
+  stroke: #fff;
+  stroke-width: 3;
+  paint-order: stroke;
+}
+a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 /* ---------- 아주 작은 폰 ---------- */
 @media (max-width: 350px) {
