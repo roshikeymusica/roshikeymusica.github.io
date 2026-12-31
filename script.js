@@ -192,8 +192,8 @@ document.addEventListener('pointerup', ({ target }) => {
 const discordId = '1055778099431747625';
 const discord = document.querySelector('.discord');
 
-// 게임(type 0)이랑 앱이 보내는 Rich Presence를 보여줘. 직접 적은 상태 메시지(type 4)는 빼.
-const isPlaying = ({ type, application_id }) => type === 0 || (application_id && type !== 4);
+// 게임, Rich Presence, Spotify를 다 보여줘. 직접 적은 상태 메시지(type 4)만 빼.
+const isPlaying = ({ type }) => type !== 4;
 const verbs = { 2: '듣는 중', 3: '보는 중' };
 
 async function showDiscord() {
