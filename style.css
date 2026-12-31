@@ -35,7 +35,7 @@ body {
   min-height: 100svh;
   display: grid;
   place-items: center;
-  padding: 36px 16px 28px;
+  padding: 42px 16px 28px;
 }
 
 /* ---------- 메모지 카드 ---------- */
@@ -52,11 +52,19 @@ body {
 .profile {
   display: grid;
   grid-template:
+    "photo   title" auto
+    "discord discord" auto
+    "intro   intro" auto
+    "next    next" auto / 52% 1fr;
+  gap: 18px 14px;
+}
+.profile:has(.discord[hidden]) {   /* 상태가 없으면 그 줄도 없애기 */
+  grid-template:
     "photo title" auto
     "intro intro" auto
     "next  next" auto / 52% 1fr;
-  gap: 18px 14px;
 }
+.side { display: contents; }   /* 폰: 사진 옆에 이름, 그 밑에 상태 */
 .link-card { padding-top: 26px; transform: rotate(1deg); }
 #links { padding-top: 88px; }  /* 감자가 앉을 자리 */
 
@@ -65,7 +73,7 @@ body {
   grid-area: photo;
   position: relative;
   align-self: start;
-  margin: -14px 0 0 -8px;
+  margin: -22px 0 0 -8px;
   padding: 9px 9px 0;
   background: #fff;
   box-shadow: 0 4px 14px var(--shadow);
@@ -136,20 +144,13 @@ h1 { font-size: 46px; line-height: 1; white-space: nowrap; }
   box-shadow: 0 3px 10px 1px var(--shadow);
 }
 .button small { display: block; font-size: 17px; font-weight: 400; }
-.foot { grid-area: next; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; min-width: 0; }
+.next { grid-area: next; justify-self: start; }
 
-/* ---------- 디스코드 상태 ---------- */
-.discord {
-  position: relative;
-  min-width: 0;
-  max-width: 100%;
-  padding-left: 22px;
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.2;
-}
+/* ---------- 디스코드 상태 (프로필 사진 밑) ---------- */
+.discord { grid-area: discord; min-width: 0; }
 .discord[hidden] { display: none; }
-.discord::before {           /* 상태 동그라미 */
+.state { position: relative; padding-left: 22px; font-size: 20px; font-weight: 700; line-height: 1.2; }
+.state::before {             /* 상태 동그라미 */
   content: "";
   position: absolute;
   top: 6px;
@@ -159,9 +160,28 @@ h1 { font-size: 46px; line-height: 1; white-space: nowrap; }
   border: 2px solid #a79fbd;
   border-radius: 50%;
 }
-.discord.online::before { background: #a9c77b; border-color: #86a858; }
-.game { display: block; overflow: hidden; font-size: 17px; font-weight: 400; white-space: pre; text-overflow: ellipsis; }
-.game:empty { display: none; }
+.online .state::before { background: #a9c77b; border-color: #86a858; }
+.activities { display: grid; gap: 8px; }
+.activities:not(:empty) { margin-top: 8px; }
+.activity {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  min-width: 0;
+  padding: 10px 12px;
+  font-size: 17px;
+  line-height: 1.25;
+  background: var(--cream);
+  border-radius: 14px;
+}
+.art { width: 58px; height: 58px; object-fit: cover; border-radius: 10px; }
+.about { flex: 1; min-width: 0; }
+.about p { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.about .name { font-size: 18px; font-weight: 700; }
+.bar { height: 7px; margin-top: 5px; overflow: hidden; background: #fff; border-radius: 9px; }
+.bar i { display: block; width: 0; height: 100%; background: var(--pink); border-radius: 9px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
+.activity .button { flex: 1 1 40%; padding: 5px 10px; font-size: 17px; border-width: 3px; border-radius: 13px; background: var(--lilac); overflow-wrap: anywhere; }
 
 /* ---------- 링크 목록: 버튼 색은 네 가지가 차례로 반복 ---------- */
 h2 { margin-bottom: 18px; font-size: 36px; line-height: 1.1; }
@@ -257,19 +277,21 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
 /* ---------- 컴퓨터처럼 넓은 화면: 사진을 왼쪽에 크게 ---------- */
 @media (min-width: 760px) {
   .card { padding: 30px 38px 28px; }
-  .profile {
+  .profile, .profile:has(.discord[hidden]) {
     max-width: 780px;
     grid-template:
-      "photo title" auto
-      "photo intro" auto
-      "photo next" auto / 290px 1fr;
+      "side title" auto
+      "side intro" auto
+      "side next" 1fr / 290px 1fr;
     gap: 16px 36px;
   }
   .link-card { max-width: 680px; }
   .links { grid-template-columns: 1fr 1fr; gap: 16px; }
   .links .button:last-child:nth-child(odd) { grid-column: 1 / -1; }
   h2 { font-size: 46px; }
-  .polaroid { align-self: center; margin: 0 0 0 -14px; padding: 13px 13px 0; }
+  .side { grid-area: side; display: flex; flex-direction: column; justify-content: center; gap: 18px; min-width: 0; }
+  .polaroid { align-self: auto; margin: -22px 0 0 -14px; padding: 13px 13px 0; }
+  .next { align-self: start; }
   .polaroid figcaption { font-size: 18px; }
   .title { display: flex; align-items: center; gap: 22px; padding: 0; justify-self: start; }
   h1 { font-size: 60px; }

@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="script.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="script.js?v=4" defer></script>
 </head>
 <body>
   <!-- 배경에 떠오르는 방울 (장식) -->
@@ -24,11 +24,19 @@
     <!-- ===== 첫 번째 카드: 소개 ===== -->
     <div class="page">
       <article class="card profile pop">
-        <!-- 프로필 사진 (폴라로이드) -->
-        <figure class="polaroid">
-          <img src="images/profile.jpg" width="900" height="900" alt="로시키의 프로필 사진, 은색 머리에 토끼 귀가 달린 캐릭터">
-          <figcaption>ChatGPT로 만든 그림</figcaption>
-        </figure>
+        <div class="side">
+          <!-- 프로필 사진 (폴라로이드) -->
+          <figure class="polaroid">
+            <img src="images/profile.jpg" width="900" height="900" alt="로시키의 프로필 사진, 은색 머리에 토끼 귀가 달린 캐릭터">
+            <figcaption>ChatGPT로 만든 그림</figcaption>
+          </figure>
+
+          <!-- 디스코드 상태: 받아왔을 때만 나타남 (내용은 script.js가 채움) -->
+          <section class="discord" aria-label="디스코드 상태" hidden>
+            <p class="state"></p>
+            <div class="activities"></div>
+          </section>
+        </div>
 
         <!-- 이름과 한 줄 소개 -->
         <header class="title">
@@ -44,11 +52,7 @@
           <p>그리고 제 트위터에 가끔 VRChat 사진과 히카룬 영상 올릴 예정이니까 많이 봐주세용!</p>
         </section>
 
-        <div class="foot">
-          <a class="button next" href="#links">링크 보러 가기 <span aria-hidden="true">↓</span></a>
-          <!-- 디스코드 상태: 받아왔을 때만 나타남 -->
-          <p class="discord" hidden><span class="state"></span><small class="game"></small></p>
-        </div>
+        <a class="button next" href="#links">링크 보러 가기 <span aria-hidden="true">↓</span></a>
       </article>
     </div>
 

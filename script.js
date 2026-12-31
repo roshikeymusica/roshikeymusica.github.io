@@ -188,32 +188,160 @@ document.addEventListener('pointerup', ({ target }) => {
   if (button) wobble(button, 0.18);
 });
 
-// 디스코드 상태 (Lanyard). 온라인 여부랑 게임(활동) 이름만 쓰고, 못 받아오면 칸을 숨겨.
+// 디스코드 상태 (Lanyard). 실시간으로 받아오고, 못 받아오면 칸을 숨겨.
 const discordId = '1055778099431747625';
 const discord = document.querySelector('.discord');
+const activityList = discord.querySelector('.activities');
 
-// 게임, Rich Presence, Spotify를 다 보여줘. 직접 적은 상태 메시지(type 4)만 빼.
-const isPlaying = ({ type }) => type !== 4;
+// 이름만 보여줄 활동. VRChat은 상세 정보에 월드나 인스턴스가 나와서 가려.
+const nameOnly = /vrc/i;
 const verbs = { 2: '듣는 중', 3: '보는 중' };
 
-async function showDiscord() {
-  try {
-    const reply = await fetch(`https://api.lanyard.rest/v1/users/${discordId}`, { signal: AbortSignal.timeout(8000) });
-    const { success, data } = await reply.json();
-    if (!success || !['online', 'idle', 'dnd', 'offline'].includes(data.discord_status)) throw new Error('no status');
+function make(tag, className, text = '') {
+  const element = document.createElement(tag);
+  element.className = className;
+  element.textContent = text;
+  return element;
+}
 
-    const online = data.discord_status !== 'offline';
-    // 이름만 써. 월드나 인스턴스가 적힌 details, state는 일부러 안 써.
-    const playing = online ? data.activities.filter(isPlaying) : [];
-    const lines = new Set(playing.map(({ name, type }) => `${name} ${verbs[type] || '하는 중'}`));
-    discord.classList.toggle('online', online);
-    discord.querySelector('.state').textContent = `디스코드 ${online ? '온라인' : '오프라인'}`;
-    discord.querySelector('.game').textContent = [...lines].join('\n');
-    discord.hidden = false;
-  } catch {
-    discord.hidden = true;
+function imageUrl({ application_id, assets }) {
+  const id = assets?.large_image || assets?.small_image || '';
+  if (id.startsWith('mp:')) return `https://media.discordapp.net/${id.slice(3)}`;
+  if (id.startsWith('spotify:')) return `https://i.scdn.co/image/${id.slice(8)}`;
+  if (/^\d+$/.test(id) && application_id) return `https://cdn.discordapp.com/app-assets/${application_id}/${id}.png`;
+  return '';
+}
+
+function clock(ms) {
+  const all = Math.max(0, Math.floor(ms / 1000));
+  const [h, m, s] = [Math.floor(all / 3600), Math.floor(all / 60) % 60, all % 60];
+  return `${h ? `${h}:${String(m).padStart(2, '0')}` : m}:${String(s).padStart(2, '0')}`;
+}
+
+function linkButton(text, url, hint = '') {
+  const link = make('a', 'button', text);
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.title = hint;
+  return link;
+}
+
+function activityCard(activity) {
+  const card = make('div', 'activity');
+  const about = make('div', 'about');
+  about.append(make('p', 'name', `${activity.name} ${verbs[activity.type] || '하는 중'}`));
+  card.append(about);
+  if (nameOnly.test(activity.name)) return card;
+
+  const src = imageUrl(activity);
+  if (src) {
+    const art = make('img', 'art');
+    art.alt = '';
+    art.referrerPolicy = 'no-referrer';
+    art.onerror = () => art.remove();
+    art.src = src;
+    card.prepend(art);
+  }
+  for (const text of [activity.details, activity.state]) {
+    if (!text) continue;
+    const line = make('p', '', text);
+    line.title = text;
+    about.append(line);
+  }
+
+  const { start, end } = activity.timestamps || {};
+  if (start) {
+    if (end > start) {
+      const bar = make('div', 'bar');
+      bar.append(make('i', ''));
+      about.append(bar);
+    }
+    const time = make('p', 'time');
+    Object.assign(time.dataset, { start, end: end > start ? end : '' });
+    about.append(time);
+  }
+
+  const buttons = make('div', 'buttons');
+  if (activity.type === 2 && activity.name === 'Spotify' && activity.sync_id) {
+    buttons.append(linkButton('Spotify에서 듣기', `https://open.spotify.com/track/${encodeURIComponent(activity.sync_id)}`));
+  }
+  // 디스코드는 버튼 글자만 알려주고 주소는 안 알려줘. 그래서 진짜 버튼이 있는 디스코드 프로필로 보내.
+  for (const label of activity.buttons || []) {
+    buttons.append(linkButton(label, `https://discord.com/users/${discordId}`, '디스코드 프로필에서 열기'));
+  }
+  if (buttons.children.length) card.append(buttons);
+  return card;
+}
+
+// 재생바랑 시간은 1초마다 움직여.
+function tick() {
+  for (const time of activityList.querySelectorAll('.time')) {
+    const start = Number(time.dataset.start);
+    const end = Number(time.dataset.end);
+    if (!end) {
+      time.textContent = `${clock(Date.now() - start)} 지남`;
+      continue;
+    }
+    const passed = Math.min(Math.max(Date.now() - start, 0), end - start);
+    time.textContent = `${clock(passed)} / ${clock(end - start)}`;
+    time.previousElementSibling.firstChild.style.width = `${(passed / (end - start)) * 100}%`;
   }
 }
-showDiscord();
-setInterval(() => document.hidden || showDiscord(), 60000);
-document.addEventListener('visibilitychange', () => document.hidden || showDiscord());
+setInterval(tick, 1000);
+
+let lastActivities = '';
+function showDiscord(data) {
+  const status = data?.discord_status;
+  if (!['online', 'idle', 'dnd', 'offline'].includes(status)) {
+    discord.hidden = true;
+    return;
+  }
+  const online = status !== 'offline';
+  discord.classList.toggle('online', online);
+  discord.querySelector('.state').textContent = `디스코드 ${online ? '온라인' : '오프라인'}`;
+
+  // 직접 적은 상태 메시지(type 4)만 빼고 다 보여줘.
+  const activities = online ? (data.activities || []).filter(({ type }) => type !== 4) : [];
+  const now = JSON.stringify(activities);
+  if (now !== lastActivities) {
+    lastActivities = now;
+    activityList.replaceChildren(...activities.map(activityCard));
+    tick();
+  }
+  discord.hidden = false;
+}
+
+let socket;
+let retryTimer;
+let hideTimer;
+let retryWait = 1000;
+
+function connectDiscord() {
+  clearTimeout(retryTimer);
+  let heartbeat;
+  const mine = (socket = new WebSocket('wss://api.lanyard.rest/socket'));
+  mine.onmessage = ({ data }) => {
+    const { op, t, d } = JSON.parse(data);
+    if (op === 1) {
+      mine.send(JSON.stringify({ op: 2, d: { subscribe_to_id: discordId } }));
+      heartbeat = setInterval(() => mine.send(JSON.stringify({ op: 3 })), d.heartbeat_interval);
+    } else if (t === 'INIT_STATE' || t === 'PRESENCE_UPDATE') {
+      clearTimeout(hideTimer);
+      hideTimer = undefined;
+      retryWait = 1000;
+      showDiscord(d);
+    }
+  };
+  // 끊기면 다시 연결하고, 10초 넘게 안 되면 칸을 숨겨.
+  mine.onclose = () => {
+    clearInterval(heartbeat);
+    hideTimer ??= setTimeout(() => (discord.hidden = true), 10000);
+    retryTimer = setTimeout(connectDiscord, retryWait);
+    retryWait = Math.min(retryWait * 2, 60000);
+  };
+}
+connectDiscord();
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && socket.readyState === WebSocket.CLOSED) connectDiscord();
+});
