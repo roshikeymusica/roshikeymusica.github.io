@@ -10,9 +10,10 @@
 # ======================================
 
 OUR INFO by MOGODIk_COZZ | https://cozzzblack.hive.select/our_info/roshikey/index.html
-Twitter | https://x.com/roshikeymusica | VRChat 사진, 히카룬 영상
-VRChat 설정 가이드 | https://x.com/i/article/2099089112099897344
+Twitter | https://x.com/roshikeymusica
+VRChat 설정 가이드 | https://x.com/i/article/2099089112099897344 | VRChat 설정 최적화 가이드
 Discord | https://discord.com/users/1055778099431747625
 VRChat | https://vrchat.com/home/user/usr_fb455782-f9ae-47fc-8c0e-ffd854c34727
 Steam | https://steamcommunity.com/id/roshikey
 Xbox | https://www.xbox.com/play/user/roshikey
+GitHub | https://github.com/roshikeymusica | 주로 Claude Code로 작업한 제가 필요한 프로젝트가 있습니다
