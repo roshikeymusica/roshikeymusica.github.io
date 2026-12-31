@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>로시키</title>
+  <meta name="description" content="I'm a potato! 이것저것 좋아하는 감자, 로시키예용!">
+  <meta name="theme-color" content="#e6dff6">
+  <link rel="icon" href="images/profile.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- 배경에 떠오르는 방울 (장식) -->
+  <div class="bubbles" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+
+  <main>
+
+    <!-- ===== 첫 번째 카드: 소개 ===== -->
+    <div class="page">
+      <article class="card profile pop">
+        <!-- 프로필 사진 (폴라로이드) -->
+        <figure class="polaroid">
+          <img src="images/profile.jpg" width="900" height="900" alt="로시키의 프로필 사진, 은색 머리에 토끼 귀가 달린 캐릭터">
+          <figcaption>ChatGPT로 만든 그림</figcaption>
+        </figure>
+
+        <!-- 이름과 한 줄 소개 -->
+        <header class="title">
+          <h1>로시키</h1>
+          <p class="sticker">I'm a potato!</p>
+        </header>
+
+        <!-- 자기소개 -->
+        <section class="intro">
+          <p>안녕하세용! 이것저것 좋아하는 감자, 로시키예용!</p>
+          <p>여러가지를 해보고 싶지만.. 잘 안 되네용.. <span class="face">(´。＿。｀)</span></p>
+          <p>암튼.. 하나하나 배워갈 예정이니까 천천히 제 꿈을 향해 나아갈게용!</p>
+          <p>그리고 제 트위터에 가끔 VRChat 사진과 히카룬 영상 올릴 예정이니까 많이 봐주세용!</p>
+        </section>
+
+        <a class="button next" href="#links">링크 보러 가기 <span aria-hidden="true">↓</span></a>
+      </article>
+    </div>
+
+    <!-- ===== 두 번째 카드: 링크 ===== -->
+    <div class="page" id="links">
+      <section class="card link-card">
+        <!-- 카드 위에 앉은 감자 (장식) -->
+        <svg class="potato" viewBox="0 0 100 100" aria-hidden="true">
+          <g stroke="#fff" stroke-width="11" stroke-linejoin="round">
+            <path fill="#a9c77b" d="M60 25C59 17 53 12 45 12c0 9 6 14 15 13ZM60 25c0-8 6-13 14-12 0 8-6 13-14 12Z"/>
+            <path fill="#dcb07a" d="M57 24c17-3 32 7 34 24 2 15-7 22-17 28-9 5-14 14-31 15C24 92 9 82 9 65c0-15 11-20 20-27 9-6 15-12 28-14Z"/>
+          </g>
+          <path fill="#a9c77b" d="M60 25C59 17 53 12 45 12c0 9 6 14 15 13ZM60 25c0-8 6-13 14-12 0 8-6 13-14 12Z"/>
+          <path fill="#dcb07a" d="M57 24c17-3 32 7 34 24 2 15-7 22-17 28-9 5-14 14-31 15C24 92 9 82 9 65c0-15 11-20 20-27 9-6 15-12 28-14Z"/>
+          <g fill="#b98850"><ellipse cx="72" cy="37" rx="3.5" ry="2"/><ellipse cx="80" cy="53" rx="2.5" ry="1.5"/><ellipse cx="24" cy="76" rx="3.5" ry="2"/><ellipse cx="46" cy="36" rx="2.5" ry="1.5"/><ellipse cx="54" cy="80" rx="2.5" ry="1.5"/></g>
+          <g fill="#5e3a40"><circle cx="37" cy="58" r="3.5"/><circle cx="60" cy="53" r="3.5"/></g>
+          <path d="M44 61q3 4 5.5-1q3.5 3 5-1.5" fill="none" stroke="#5e3a40" stroke-width="2.5" stroke-linecap="round"/>
+          <g fill="#ff9f9b"><ellipse cx="30" cy="66" rx="5" ry="3"/><ellipse cx="68" cy="58" rx="5" ry="3"/></g>
+        </svg>
+
+        <h2>링크 모음</h2>
+
+        <!-- 버튼은 links.txt에 적은 내용으로 자동으로 만들어짐 -->
+        <nav class="links" aria-label="링크"></nav>
+      </section>
+    </div>
+
+  </main>
+</body>
+</html>

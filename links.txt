@@ -1,0 +1,18 @@
+# ============ 링크 적는 곳 ============
+# 한 줄이 버튼 하나야. 이렇게 적으면 돼:
+#
+#   이름 | 주소 | 짧은 설명
+#
+# - 설명은 없어도 돼.   예)  유튜브 | https://youtube.com/@아이디
+# - 줄 순서대로 버튼이 나와.
+# - 주소가 https:// 로 시작하지 않으면 그 줄은 페이지에 안 나와.
+# - 맨 앞에 # 이 붙은 줄은 메모라서 페이지에 안 나와.
+# ======================================
+
+OUR INFO by MOGODIk_COZZ | https://cozzzblack.hive.select/our_info/roshikey/index.html
+Twitter | https://x.com/roshikeymusica | VRChat 사진, 히카룬 영상
+VRChat 설정 가이드 | https://x.com/i/article/2099089112099897344
+Discord | https://discord.com/users/1055778099431747625
+VRChat | https://vrchat.com/home/user/usr_fb455782-f9ae-47fc-8c0e-ffd854c34727
+Steam | https://steamcommunity.com/id/roshikey
+Xbox | https://www.xbox.com/play/user/roshikey

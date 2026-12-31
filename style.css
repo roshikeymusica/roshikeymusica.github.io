@@ -1,0 +1,287 @@
+/* ---------- 색깔 (여기만 바꾸면 전체 색이 바뀜) ---------- */
+:root {
+  --ink: #51466b;        /* 글자 */
+  --paper: #fffdff;      /* 메모지 */
+  --cream: #f8f5ff;      /* 배경 바탕 */
+  --check: #d9d0f280;    /* 배경 체크무늬 */
+  --tape: #f3b6d6cc;     /* 테이프 */
+  --pink: #eea6cc;       /* 버튼 1 */
+  --lilac: #cdbdf0;      /* 버튼 2 */
+  --sky: #c3d3f5;        /* 버튼 4 */
+  --blush: #fbd3e4;      /* 버튼 3 */
+  --potato: #dcb07a;     /* 한 줄 소개 스티커 (감자색) */
+  --shadow: #7a68b038;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  overflow-x: hidden;
+  color: var(--ink);
+  font-family: Gaegu, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  word-break: keep-all;
+  background-color: var(--cream);
+  background-image:
+    linear-gradient(90deg, var(--check) 50%, transparent 50%),
+    linear-gradient(var(--check) 50%, transparent 50%);
+  background-size: 44px 44px;
+}
+
+/* ---------- 카드 한 장이 화면 하나를 차지 ---------- */
+.page {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 36px 16px 28px;
+}
+
+/* ---------- 메모지 카드 ---------- */
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  padding: 0 22px 22px;
+  background: var(--paper);
+  border-radius: 6px;
+  box-shadow: 0 6px 18px var(--shadow);
+  transform: rotate(-1deg);
+}
+.profile {
+  display: grid;
+  grid-template:
+    "photo title" auto
+    "intro intro" auto
+    "next  next" auto / 52% 1fr;
+  gap: 18px 14px;
+}
+.link-card { padding-top: 26px; transform: rotate(1deg); }
+#links { padding-top: 76px; }  /* 감자가 앉을 자리 */
+
+/* ---------- 폴라로이드 ---------- */
+.polaroid {
+  grid-area: photo;
+  position: relative;
+  align-self: start;
+  margin: -14px 0 0 -8px;
+  padding: 9px 9px 0;
+  background: #fff;
+  box-shadow: 0 4px 14px var(--shadow);
+  transform: rotate(-4deg);
+}
+.polaroid::before {          /* 테이프 */
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -12px;
+  left: 50%;
+  width: 78px;
+  height: 25px;
+  margin-left: -39px;
+  background: var(--tape);
+  transform: rotate(3deg);
+}
+.polaroid img { display: block; width: 100%; height: auto; }
+.polaroid figcaption { padding: 7px 0 9px; text-align: center; font-size: 15px; }
+.polaroid a { display: block; padding: 7px 0 9px; color: inherit; text-underline-offset: 3px; }
+
+/* ---------- 이름 / 한 줄 소개 ---------- */
+.title {
+  grid-area: title;
+  align-self: center;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding-top: 14px;
+}
+h1 { font-size: 46px; line-height: 1; white-space: nowrap; }
+.sticker {
+  display: grid;
+  place-items: center;
+  width: 108px;
+  height: 82px;
+  padding: 0 14px;
+  text-align: center;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #3d2f58;
+  background: var(--potato);
+  border: 4px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 3px 9px var(--shadow);
+  transform: rotate(7deg);
+}
+
+/* ---------- 자기소개 ---------- */
+.intro { grid-area: intro; font-size: 20px; line-height: 1.4; text-wrap: pretty; }
+.intro p + p { margin-top: 8px; }
+.face { white-space: nowrap; font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: .85em; }
+
+/* ---------- 버튼 ---------- */
+.button {
+  display: block;
+  padding: 9px 20px;
+  color: #3d2f58;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  background: var(--pink);
+  border: 4px solid #fff;
+  border-radius: 18px;
+  box-shadow: 0 3px 10px 1px var(--shadow);
+}
+.button small { display: block; font-size: 17px; font-weight: 400; }
+.next { grid-area: next; justify-self: start; }
+
+/* ---------- 링크 목록: 버튼 색은 네 가지가 차례로 반복 ---------- */
+h2 { margin-bottom: 18px; font-size: 36px; line-height: 1.1; }
+.links { display: grid; gap: 14px; }
+.links .button { display: grid; align-content: center; }
+.links .button:nth-child(4n + 2) { background: var(--lilac); }
+.links .button:nth-child(4n + 3) { background: var(--blush); }
+.links .button:nth-child(4n + 4) { background: var(--sky); }
+
+/* ---------- 카드 위에 앉은 감자 ---------- */
+.potato {
+  position: absolute;
+  top: -61px;
+  right: 26px;
+  width: 78px;
+  overflow: visible;
+  filter: drop-shadow(0 2px 4px var(--shadow));
+}
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- 아주 작은 폰 ---------- */
+@media (max-width: 350px) {
+  .card { padding-inline: 16px; }
+  .profile { column-gap: 8px; }
+  h1 { font-size: 38px; }
+  .sticker { width: 98px; font-size: 19px; }
+}
+
+/* ---------- 컴퓨터처럼 넓은 화면: 사진을 왼쪽에 크게 ---------- */
+@media (min-width: 760px) {
+  .card { padding: 30px 38px 28px; }
+  .profile {
+    max-width: 780px;
+    grid-template:
+      "photo title" auto
+      "photo intro" auto
+      "photo next" auto / 290px 1fr;
+    gap: 16px 36px;
+  }
+  .link-card { max-width: 680px; }
+  .links { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .links .button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  h2 { font-size: 46px; }
+  .polaroid { align-self: center; margin: 0 0 0 -14px; padding: 13px 13px 0; }
+  .polaroid figcaption { font-size: 18px; }
+  .title { display: flex; align-items: center; gap: 22px; padding: 0; justify-self: start; }
+  h1 { font-size: 60px; }
+  .intro { font-size: 22px; }
+  .potato { width: 96px; top: -75px; right: 44px; }
+}
+
+/* ---------- 움직임 1: 카드가 톡 튀어나오기 ---------- */
+.waiting { opacity: 0; }
+.pop { animation: pop .75s both; }
+@keyframes pop {
+  0%   { opacity: 0; scale: .6; translate: 0 50px; }
+  45%  { opacity: 1; scale: 1.05 1.07; translate: 0 -10px; }
+  65%  { scale: 1.03 .96; translate: 0 3px; }
+  82%  { scale: .99 1.015; translate: 0 0; }
+  100% { opacity: 1; scale: 1; translate: 0 0; }
+}
+
+/* ---------- 움직임 2: 프사 둥실둥실 ---------- */
+.polaroid { animation: float 4.5s ease-in-out .7s infinite; }
+@keyframes float {
+  50% { translate: 0 -9px; rotate: 2.5deg; }
+}
+
+/* ---------- 움직임 3: 버튼이 말랑하게 눌리기 ---------- */
+.button {
+  transition: scale .45s cubic-bezier(.3, 2.6, .5, 1);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) { .button:hover { scale: 1.03; } }
+.button:active { scale: 1.05 .84; transition: scale .09s ease-out; }
+
+/* ---------- 움직임 4: 배경 방울 ---------- */
+.bubbles { position: fixed; inset: 0; overflow: hidden; }
+main { position: relative; z-index: 1; pointer-events: none; }  /* 카드 바깥을 누르면 뒤의 방울이 눌리게 */
+.card { pointer-events: auto; }
+.bubbles i {
+  position: absolute;
+  bottom: -100px;
+  aspect-ratio: 1;
+  border: 2px solid #fffc;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #fff 0 9%, #ffffff70 11%, #c9b8f080 100%);
+  animation: rise linear infinite;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.bubbles i::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; }  /* 작은 방울도 누르기 쉽게 */
+@keyframes rise {
+  25% { translate: 14px -30vh; }
+  50% { translate: -10px -60vh; }
+  75% { translate: 14px -90vh; }
+  100% { translate: 0 calc(-100vh - 200px); }
+}
+.bubbles i:nth-child(1) { left: 4%; width: 54px; animation-duration: 17s; animation-delay: -3s; }
+.bubbles i:nth-child(2) { left: 14%; width: 26px; animation-duration: 13s; animation-delay: -9s; }
+.bubbles i:nth-child(3) { left: 24%; width: 78px; animation-duration: 21s; animation-delay: -15s; }
+.bubbles i:nth-child(4) { left: 36%; width: 34px; animation-duration: 15s; animation-delay: -1s; }
+.bubbles i:nth-child(5) { left: 47%; width: 60px; animation-duration: 19s; animation-delay: -11s; }
+.bubbles i:nth-child(6) { left: 58%; width: 24px; animation-duration: 12s; animation-delay: -6s; }
+.bubbles i:nth-child(7) { left: 67%; width: 86px; animation-duration: 23s; animation-delay: -19s; }
+.bubbles i:nth-child(8) { left: 77%; width: 40px; animation-duration: 16s; animation-delay: -4s; }
+.bubbles i:nth-child(9) { left: 87%; width: 64px; animation-duration: 20s; animation-delay: -13s; }
+.bubbles i:nth-child(10) { left: 95%; width: 30px; animation-duration: 14s; animation-delay: -8s; }
+
+/* ---------- 방울 터지기 ---------- */
+.burst { position: absolute; pointer-events: none; }
+.burst::before {             /* 퍼지는 동그라미 */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  animation: ring .4s ease-out both;
+}
+.burst b {                   /* 튀는 물방울 */
+  position: absolute;
+  top: calc(50% - 7px);
+  left: calc(50% - 7px);
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--pink);
+  animation: drop .6s cubic-bezier(.15, .7, .4, 1) both;
+}
+.burst b:nth-child(3n + 2) { background: var(--blush); }
+.burst b:nth-child(3n + 3) { background: var(--lilac); }
+@keyframes ring { to { scale: 1.5; opacity: 0; } }
+@keyframes drop {
+  60% { opacity: 1; }
+  100% { translate: var(--x) var(--y); scale: .4; opacity: 0; }
+}
+
+/* ---------- 움직임을 줄이는 설정을 켠 사람을 위해 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before { animation: none !important; transition: none !important; }
+  .waiting { opacity: 1; }
+  .burst { display: none; }
+  .bubbles i:nth-child(odd) { bottom: 15%; }
+  .bubbles i:nth-child(even) { bottom: 70%; }
+}
