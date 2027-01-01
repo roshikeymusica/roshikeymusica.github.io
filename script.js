@@ -360,9 +360,26 @@ function withoutRepeats(activities) {
     || !activities.some((other) => other.name === one.name && other.type === one.type && hasInfo(other)));
 }
 
+// 커스텀 이모지는 설정하고 몇 초 뒤에 Lanyard 데이터에서 빠져. 그럴 땐 emoji.txt에 적어둔 걸로 채워.
+const savedEmoji = new Map();
+let lastCustom;
+fetch('emoji.txt', { cache: 'no-cache' })
+  .then((file) => (file.ok ? file.text() : ''))
+  .then((text) => {
+    for (const line of text.split('\n')) {
+      if (line.trim().startsWith('#')) continue;
+      const [, state, animated, name, id] = line.match(/^(.*)\|\s*<(a?):(\w+):(\d+)>\s*$/) || [];
+      if (id) savedEmoji.set(state.trim(), { name, id, animated: Boolean(animated) });
+    }
+    showMessage(lastCustom);
+  })
+  .catch(() => {});
+
 // 직접 적은 상태 메시지. 커스텀 이모지는 그림으로, 못 불러오면 :이름:으로 보여줘.
 function showMessage(custom) {
-  const { emoji, state } = custom || {};
+  lastCustom = custom;
+  const { state } = custom || {};
+  const emoji = custom?.emoji || (state && savedEmoji.get(state.trim()));
   const parts = [];
   if (emoji?.id) {
     const image = make('img', 'emoji');
