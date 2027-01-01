@@ -4,14 +4,21 @@ const list = document.querySelector('.links');
 function showLinks(text) {
   for (const line of text.split('\n')) {
     if (line.trim().startsWith('#')) continue;
-    const [name, url, note] = line.split('|').map((part) => part.trim());
+    const [name, url, ...rest] = line.split('|').map((part) => part.trim());
     if (!name || !/^https?:\/\/\S+$/i.test(url || '')) continue;
+
+    // 주소 뒤에 '이 탭'이나 '새 탭'이라고만 적힌 칸은 설명이 아니라 여는 방법이야. 안 적으면 새 탭.
+    const isTab = (part) => /^(이|새) ?탭$/.test(part);
+    const sameTab = rest.find(isTab)?.startsWith('이');
+    const note = rest.find((part) => part && !isTab(part));
 
     const button = document.createElement('a');
     button.className = 'button';
     button.href = url;
-    button.target = '_blank';
-    button.rel = 'noopener';
+    if (!sameTab) {
+      button.target = '_blank';
+      button.rel = 'noopener';
+    }
     button.textContent = name;
     if (note) {
       const small = document.createElement('small');
