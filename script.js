@@ -200,9 +200,11 @@ const discordId = '1055778099431747625';
 const discord = document.querySelector('.discord');
 const activityList = discord.querySelector('.activities');
 
-// 이름만 보여줄 활동. VRChat은 상세 정보에 월드나 인스턴스가 나와서 가려.
-const nameOnly = /vrc/i;
-const verbs = { 2: '듣는 중', 3: '보는 중' };
+const verbs = { 1: '방송 중', 2: '듣는 중', 3: '보는 중', 5: '경쟁 중' };
+const platforms = {
+  desktop: 'PC', xbox: 'Xbox', ps4: 'PS4', ps5: 'PS5', switch: 'Switch',
+  android: 'Android', samsung: 'Android', ios: 'iOS', meta_quest: 'Meta Quest',
+};
 
 function make(tag, className, text = '') {
   const element = document.createElement(tag);
@@ -211,11 +213,14 @@ function make(tag, className, text = '') {
   return element;
 }
 
-function imageUrl({ application_id, assets }) {
-  const id = assets?.large_image || assets?.small_image || '';
-  if (id.startsWith('mp:')) return `https://media.discordapp.net/${id.slice(3)}`;
-  if (id.startsWith('spotify:')) return `https://i.scdn.co/image/${id.slice(8)}`;
-  if (/^\d+$/.test(id) && application_id) return `https://cdn.discordapp.com/app-assets/${application_id}/${id}.png`;
+function imageUrl(id, appId) {
+  if (!id) return '';
+  const rest = id.slice(id.indexOf(':') + 1);
+  if (id.startsWith('mp:')) return `https://media.discordapp.net/${rest}`;
+  if (id.startsWith('spotify:')) return `https://i.scdn.co/image/${rest}`;
+  if (id.startsWith('youtube:')) return `https://i.ytimg.com/vi/${rest}/hqdefault.jpg`;
+  if (id.startsWith('twitch:')) return `https://static-cdn.jtvnw.net/previews-ttv/live_user_${rest}-320x180.jpg`;
+  if (/^\d+$/.test(id) && appId) return `https://cdn.discordapp.com/app-assets/${appId}/${id}.png`;
   return '';
 }
 
@@ -234,38 +239,83 @@ function linkButton(text, url, hint = '') {
   return link;
 }
 
+const isWeb = (url) => /^https?:\/\//i.test(url || '');
+
+// 주소가 있으면 눌러서 열 수 있게 감싸.
+function maybeLink(element, url) {
+  if (!isWeb(url)) return element;
+  const link = make('a', '');
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.append(element);
+  return link;
+}
+
+// 큰 그림이랑 그 구석에 붙는 작은 그림. 작은 그림만 있으면 그걸 크게 보여줘.
+function artwork({ application_id, assets = {} }) {
+  const pictures = [
+    [imageUrl(assets.large_image, application_id), assets.large_text, assets.large_url],
+    [imageUrl(assets.small_image, application_id), assets.small_text, assets.small_url],
+  ].filter(([src]) => src);
+  if (!pictures.length) return null;
+
+  const art = make('div', 'art');
+  for (const [src, text, url] of pictures) {
+    const image = make('img', '');
+    image.alt = text || '';
+    image.title = text || '';
+    image.referrerPolicy = 'no-referrer';
+    const item = maybeLink(image, url);
+    image.onerror = () => {
+      item.remove();
+      if (!art.children.length) art.remove();
+    };
+    image.src = src;
+    art.append(item);
+  }
+  return art;
+}
+
 function activityCard(activity) {
   const card = make('div', 'activity');
   const about = make('div', 'about');
   about.append(make('p', 'name', `${activity.name} ${verbs[activity.type] || '하는 중'}`));
   card.append(about);
-  if (nameOnly.test(activity.name)) return card;
 
-  const src = imageUrl(activity);
-  if (src) {
-    const art = make('img', 'art');
-    art.alt = '';
-    art.referrerPolicy = 'no-referrer';
-    art.onerror = () => art.remove();
-    art.src = src;
-    card.prepend(art);
-  }
-  for (const text of [activity.details, activity.state]) {
-    if (!text) continue;
-    const line = make('p', '', text);
-    line.title = text;
+  const art = artwork(activity);
+  if (art) card.prepend(art);
+
+  // 디스코드처럼 인원수는 state 뒤에 붙여. 그림 설명은 마우스를 못 올리는 폰에서도 보이게 글로 적고, 겹치는 글은 한 번만.
+  const { details, state, assets = {}, party, platform } = activity;
+  const [now, max] = party?.size || [];
+  const people = now ? `(${max ? `${now}/${max}` : now}명)` : '';
+  const seen = new Set([activity.name]);
+  for (const [text, url, extra] of [
+    [details, activity.details_url],
+    [state, activity.state_url, people],
+    [assets.large_text, assets.large_url],
+    [assets.small_text, assets.small_url],
+    [platforms[platform] && `${platforms[platform]}에서`],
+  ]) {
+    const fresh = text && !seen.has(text) ? text : '';
+    if (!fresh && !extra) continue;
+    seen.add(text);
+    const line = make('p', '');
+    if (fresh) line.append(maybeLink(document.createTextNode(fresh), url));
+    if (extra) line.append(fresh ? ` ${extra}` : extra);
     about.append(line);
   }
 
   const { start, end } = activity.timestamps || {};
-  if (start) {
-    if (end > start) {
+  if (start || end) {
+    if (start && end > start) {
       const bar = make('div', 'bar');
       bar.append(make('i', ''));
       about.append(bar);
     }
     const time = make('p', 'time');
-    Object.assign(time.dataset, { start, end: end > start ? end : '' });
+    Object.assign(time.dataset, { start: start || '', end: end > (start || 0) ? end : '' });
     about.append(time);
   }
 
@@ -273,6 +323,7 @@ function activityCard(activity) {
   if (activity.type === 2 && activity.name === 'Spotify' && activity.sync_id) {
     buttons.append(linkButton('Spotify에서 듣기', `https://open.spotify.com/track/${encodeURIComponent(activity.sync_id)}`));
   }
+  if (isWeb(activity.url)) buttons.append(linkButton('방송 보러 가기', activity.url));
   // 디스코드는 버튼 글자만 알려주고 주소는 안 알려줘. 그래서 진짜 버튼이 있는 디스코드 프로필로 보내.
   for (const label of activity.buttons || []) {
     buttons.append(linkButton(label, `https://discord.com/users/${discordId}`, '디스코드 프로필에서 열기'));
@@ -290,12 +341,23 @@ function tick() {
       time.textContent = `${clock(Date.now() - start)} 지남`;
       continue;
     }
+    if (!start) {
+      time.textContent = `${clock(end - Date.now())} 남음`;
+      continue;
+    }
     const passed = Math.min(Math.max(Date.now() - start, 0), end - start);
     time.textContent = `${clock(passed)} / ${clock(end - start)}`;
     time.previousElementSibling.firstChild.style.width = `${(passed / (end - start)) * 100}%`;
   }
 }
 setInterval(tick, 1000);
+
+// 게임이 두 번 잡히면(VRChat이 그래) 이름만 있는 쪽은 빼.
+const hasInfo = ({ details, state, assets, party }) => Boolean(details || state || assets || party?.size);
+function withoutRepeats(activities) {
+  return activities.filter((one) => hasInfo(one)
+    || !activities.some((other) => other.name === one.name && other.type === one.type && hasInfo(other)));
+}
 
 let lastActivities = '';
 function showDiscord(data) {
@@ -309,7 +371,7 @@ function showDiscord(data) {
   discord.querySelector('.state').textContent = `디스코드 ${online ? '온라인' : '오프라인'}`;
 
   // 직접 적은 상태 메시지(type 4)만 빼고 다 보여줘.
-  const activities = online ? (data.activities || []).filter(({ type }) => type !== 4) : [];
+  const activities = online ? withoutRepeats((data.activities || []).filter(({ type }) => type !== 4)) : [];
   const now = JSON.stringify(activities);
   if (now !== lastActivities) {
     lastActivities = now;
