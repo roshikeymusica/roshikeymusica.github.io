@@ -199,6 +199,7 @@ document.addEventListener('pointerup', ({ target }) => {
 const discordId = '1055778099431747625';
 const discord = document.querySelector('.discord');
 const activityList = discord.querySelector('.activities');
+const message = discord.querySelector('.message');
 
 const verbs = { 1: '방송 중', 2: '듣는 중', 3: '보는 중', 5: '경쟁 중' };
 const platforms = {
@@ -359,22 +360,47 @@ function withoutRepeats(activities) {
     || !activities.some((other) => other.name === one.name && other.type === one.type && hasInfo(other)));
 }
 
+// 직접 적은 상태 메시지. 커스텀 이모지는 그림으로, 못 불러오면 :이름:으로 보여줘.
+function showMessage(custom) {
+  const { emoji, state } = custom || {};
+  const parts = [];
+  if (emoji?.id) {
+    const image = make('img', 'emoji');
+    image.alt = image.title = `:${emoji.name}:`;
+    image.referrerPolicy = 'no-referrer';
+    image.onerror = () => image.replaceWith(image.alt);
+    image.src = `https://cdn.discordapp.com/emojis/${emoji.id}.webp?size=64${emoji.animated ? '&animated=true' : ''}`;
+    parts.push(image);
+  } else if (emoji?.name) {
+    parts.push(emoji.name);
+  }
+  if (state) parts.push(parts.length ? ` ${state}` : state);
+  message.replaceChildren(...parts);
+  message.hidden = !parts.length;
+}
+
+const statusNames = { online: '온라인', idle: '자리 비움', dnd: '방해 금지', offline: '오프라인', streaming: '방송 중' };
 let lastActivities = '';
 function showDiscord(data) {
-  const status = data?.discord_status;
-  if (!['online', 'idle', 'dnd', 'offline'].includes(status)) {
+  let status = data?.discord_status;
+  if (!Object.hasOwn(statusNames, status)) {
     discord.hidden = true;
     return;
   }
   const online = status !== 'offline';
-  discord.classList.toggle('online', online);
-  discord.querySelector('.state').textContent = `디스코드 ${online ? '온라인' : '오프라인'}`;
+  const all = online ? data.activities || [] : [];
+  // 방송 중인지는 상태가 아니라 활동(type 1)으로 알려줘.
+  if (all.some(({ type }) => type === 1)) status = 'streaming';
+  discord.dataset.status = status;
+  discord.querySelector('.state').textContent = `디스코드 ${statusNames[status]}`;
 
-  // 직접 적은 상태 메시지(type 4)만 빼고 다 보여줘.
-  const activities = online ? withoutRepeats((data.activities || []).filter(({ type }) => type !== 4)) : [];
-  const now = JSON.stringify(activities);
+  // 직접 적은 상태 메시지(type 4)는 위에 따로, 나머지는 카드로 보여줘.
+  const custom = all.find(({ type }) => type === 4);
+  const activities = withoutRepeats(all.filter(({ type }) => type !== 4));
+  const now = JSON.stringify([custom, activities]);
   if (now !== lastActivities) {
     lastActivities = now;
+    showMessage(custom);
     activityList.replaceChildren(...activities.map(activityCard));
     tick();
   }

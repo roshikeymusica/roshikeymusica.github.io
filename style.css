@@ -153,14 +153,29 @@ h1 { font-size: 46px; line-height: 1; white-space: nowrap; }
 .state::before {             /* 상태 동그라미 */
   content: "";
   position: absolute;
-  top: 6px;
-  left: 2px;
-  width: 12px;
-  height: 12px;
-  border: 2px solid #a79fbd;
+  top: 5px;
+  left: 1px;
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border: 3px solid #a79fbd;   /* 오프라인: 속이 빈 회색 */
   border-radius: 50%;
 }
-.online .state::before { background: #a9c77b; border-color: #86a858; }
+[data-status="online"] .state::before { background: #a9c77b; border: 2px solid #86a858; }
+[data-status="idle"] .state::before {        /* 초승달 */
+  border: 0;
+  background: radial-gradient(circle at 28% 28%, transparent 5px, #e9ae45 5.5px);
+}
+[data-status="dnd"] .state::before {         /* 가운데 흰 줄 */
+  border: 0;
+  background: linear-gradient(#fff, #fff) center / 8px 3px no-repeat #e06c7f;
+}
+[data-status="streaming"] .state::before {   /* 재생 세모 */
+  border: 0;
+  background: conic-gradient(from 240deg at 100% 50%, #fff 60deg, transparent 0) 5px center / 6px 8px no-repeat #9a72d6;
+}
+.message { margin-top: 5px; font-size: 18px; line-height: 1.3; overflow-wrap: anywhere; }
+.message .emoji { width: 1.35em; height: 1.35em; object-fit: contain; vertical-align: -.3em; }
 .activities { display: grid; gap: 8px; }
 .activities:not(:empty) { margin-top: 8px; }
 .activity {
